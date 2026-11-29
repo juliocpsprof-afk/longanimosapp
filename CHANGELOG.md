@@ -86,3 +86,23 @@ Arquivo original PNG 1600×1600 recebido em anexo 7z e extraído sem alteraçõe
 ## Transição para GitHub e VS Code
 
 Código, logo, migrations e documentação organizados para entrega. Guia de instalação/configuração local, estado funcional e limitações em docs/CONTINUAR_NO_VSCODE.md. Vite dev fornece IP da conexão ao limitador de login; comportamento do Worker publicado preservado. Nenhum deploy nesta transição.
+
+## Incremento local — central de operações e reestruturação proposta
+
+- Página inicial com atalhos para módulos existentes e locações recentes consultadas pela RPC autorizada.
+- Detalhe operacional existente reutilizado; rota de locações preservada.
+- Plano de reestruturação e critérios registrados em docs/REESTRUTURACAO_ERP.md.
+- Teste E2E adaptado ao novo caminho inicial, sem remover o fluxo comercial anterior.
+- Sem alterações de banco ou deploy.
+
+## Incremento local — design operacional profissional (011-B)
+
+- Menu responsivo por areas de trabalho, com icones, estado ativo e acesso administrativo preservado.
+- Camada visual para login, central, tabelas e formularios existentes; sem dados ficticios ou novas regras comerciais.
+- Validacao automatizada local prevista; sem migration, commit, push ou deploy.
+
+## V2 — R01: aplicação e cadastro de clientes
+
+- Nova estrutura src/v2, painel com dados reais e módulo de clientes independente.
+- Migration aditiva de perfis, edição, contatos e endereços; ativação remota pendente.
+- Testes E2E e SQL incluídos. Nenhum deploy ou migration remota.

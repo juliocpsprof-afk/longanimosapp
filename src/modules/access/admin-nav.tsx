@@ -1,10 +1,13 @@
-import { Link } from 'react-router';
+import { Users } from 'lucide-react';
+import { NavLink } from 'react-router';
 import { useAdminCompanies } from './admin-access';
+
 export function AdminNav({ expanded }: { expanded: boolean }) {
   const query = useAdminCompanies();
   return query.data?.length ? (
-    <Link to="/usuarios" aria-label="Usuários">
-      {expanded ? 'Usuários' : 'U'}
-    </Link>
+    <NavLink to="/usuarios" aria-label="Usuários" title="Usuários">
+      <Users size={19} aria-hidden="true" />
+      {expanded && <span className="pro-nav-text">Usuários</span>}
+    </NavLink>
   ) : null;
 }

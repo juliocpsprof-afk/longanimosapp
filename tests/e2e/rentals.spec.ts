@@ -154,6 +154,18 @@ test('atendimento cadastra, loca, entrega, recebe e devolve com histórico', asy
   await page.getByLabel('Senha', { exact: true }).fill('test-password-only');
   await page.getByRole('button', { name: 'Entrar', exact: true }).click();
   await expect(
+    page.getByRole('heading', { name: 'Central de operações', exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByText('Nenhuma locação registrada.', { exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole('link', { name: 'Início', exact: true }),
+  ).toHaveAttribute('aria-current', 'page');
+  await page
+    .getByRole('link', { name: 'Consultar locações', exact: true })
+    .click();
+  await expect(
     page.getByRole('heading', { name: 'Locações', exact: true }),
   ).toBeVisible();
   await page.getByRole('link', { name: 'Clientes', exact: true }).click();
@@ -260,4 +272,70 @@ test('atendimento cadastra, loca, entrega, recebe e devolve com histórico', asy
     path: testInfo.outputPath('rental-workflow.png'),
     fullPage: true,
   });
+});
+
+test('V2: cadastro ampliado e edição com API simulada', async ({ page }) => {
+  await mockWorkflow(page);
+  const records: Record<string, unknown>[] = [];
+  await page.route('**/rest/v1/rpc/customer_v2_available', (route) =>
+    route.fulfill({ json: true }),
+  );
+  await page.route('**/rest/v1/customers*', (route) =>
+    route.fulfill({ json: records }),
+  );
+  await page.route('**/rest/v1/rpc/save_customer_v2', async (route) => {
+    const body = route.request().postDataJSON() as {
+      p_customer: string | null;
+      p_data: Record<string, unknown>;
+    };
+    expect(body.p_data.document).toBe('12345678901');
+    expect(body.p_data.city).toBe('Salvador');
+    if (body.p_customer) {
+      expect(body.p_customer).toBe(ids.customer);
+      expect(body.p_data.profile_revision).toBe(1);
+      records[0] = { ...records[0], ...body.p_data, profile_revision: 2 };
+    } else {
+      records.push({
+        ...body.p_data,
+        id: ids.customer,
+        active: true,
+        profile_revision: 1,
+      });
+    }
+    await route.fulfill({ json: { id: ids.customer } });
+  });
+  await page.goto('/clientes');
+  await page.getByLabel('Usuário', { exact: true }).fill('atendente.teste');
+  await page.getByLabel('Senha', { exact: true }).fill('test-password-only');
+  await page.getByRole('button', { name: 'Entrar', exact: true }).click();
+  await page.getByRole('button', { name: 'Novo cliente', exact: true }).click();
+  await page.getByLabel('Tipo de pessoa').selectOption('PF');
+  await page
+    .getByLabel('Nome do cliente', { exact: true })
+    .fill('Cliente V2 teste');
+  await page.getByLabel('CPF', { exact: true }).fill('123.456.789-01');
+  await page.getByLabel('Cidade', { exact: true }).fill('Salvador');
+  await page.getByLabel('UF', { exact: true }).selectOption('BA');
+  await page.getByRole('button', { name: 'Salvar', exact: true }).click();
+  await expect(
+    page.getByRole('cell', { name: 'Cliente V2 teste', exact: true }),
+  ).toBeVisible();
+  await page
+    .getByRole('button', { name: 'Ver cliente Cliente V2 teste', exact: true })
+    .click();
+  await page
+    .getByRole('button', { name: 'Editar cadastro', exact: true })
+    .click();
+  await page
+    .getByLabel('Nome do cliente', { exact: true })
+    .fill('Cliente V2 editado');
+  await page.getByRole('button', { name: 'Salvar', exact: true }).click();
+  await expect(
+    page.getByRole('cell', { name: 'Cliente V2 editado', exact: true }),
+  ).toBeVisible();
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
 });

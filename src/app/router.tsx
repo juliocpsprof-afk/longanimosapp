@@ -1,9 +1,11 @@
 import { OperationsLayout } from './operations-layout';
+import { V2Dashboard } from '../v2/dashboard';
+import { V2Customers } from '../v2/customers';
 import { RegisterPage } from '../modules/operations/register-page';
 import { RentalsPage } from '../modules/rentals/rentals-page';
 import { UsersPage } from '../modules/access/users-page';
 import { createBrowserRouter, Link } from 'react-router';
-import { Shell } from './shell';
+import { V2Shell } from '../v2/shell';
 import { SystemPage } from './system-page';
 import { LoginPage } from '../modules/auth/login-page';
 import { RequireAuth } from '../modules/auth/require-auth';
@@ -14,16 +16,16 @@ export const router = createBrowserRouter([
     element: <RequireAuth />,
     children: [
       {
-        element: <Shell />,
+        element: <V2Shell />,
         children: [
           {
             element: <OperationsLayout />,
             children: [
-              { path: '/', element: <RentalsPage /> },
+              { path: '/', element: <V2Dashboard /> },
               { path: '/locacoes', element: <RentalsPage /> },
               {
                 path: '/clientes',
-                element: <RegisterPage key="customers" kind="customers" />,
+                element: <V2Customers />,
               },
               {
                 path: '/equipamentos',
