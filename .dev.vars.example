@@ -1,0 +1,4 @@
+# Configuração exclusivamente do Worker. Valores fictícios; nunca versionar .dev.vars real.
+SUPABASE_URL=https://PROJECT_REF.supabase.co
+SUPABASE_PUBLISHABLE_KEY=sb_publishable_EXAMPLE_NOT_A_REAL_KEY
+SUPABASE_SECRET_KEY=sb_secret_EXAMPLE_NOT_A_REAL_KEY
