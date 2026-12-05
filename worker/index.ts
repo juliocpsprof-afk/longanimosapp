@@ -1,12 +1,13 @@
 import { createUser } from './users';
-import { login, type LoginEnv } from './login';
+import { googleDrive, type DriveEnv } from './google-drive';
+import { login } from './login';
 declare const __SUPABASE_ORIGIN__: string;
 const supabaseOrigin =
   typeof __SUPABASE_ORIGIN__ === 'string' ? __SUPABASE_ORIGIN__ : '';
 declare const __DEV_CSP_NONCE__: string | null;
 const devNonce =
   typeof __DEV_CSP_NONCE__ === 'string' ? ` 'nonce-${__DEV_CSP_NONCE__}'` : '';
-interface Env extends LoginEnv {
+interface Env extends DriveEnv {
   ASSETS: { fetch(request: Request): Promise<Response> };
 }
 const securityHeaders: Record<string, string> = {
@@ -25,6 +26,8 @@ export default {
         response = await login(request, env);
       else if (url.pathname === '/api/admin/users')
         response = await createUser(request, env);
+      else if (url.pathname.startsWith('/api/integrations/google-drive/'))
+        response = await googleDrive(request, env);
       else if (url.pathname !== '/api/health')
         response = Response.json({ error: 'not_found' }, { status: 404 });
       else if (request.method !== 'GET' && request.method !== 'HEAD')

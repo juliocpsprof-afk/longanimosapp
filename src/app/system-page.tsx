@@ -1,3 +1,4 @@
+import { DriveIntegration } from '../v2/drive-integration';
 import { useQuery } from '@tanstack/react-query';
 import { z } from 'zod';
 import { Button } from '../shared/components/ui/button';
@@ -17,7 +18,7 @@ export function SystemPage() {
       <dl>
         <div>
           <dt>Aplicação</dt>
-          <dd>Fundação técnica</dd>
+          <dd>LonganimosAPP V2</dd>
         </div>
         <div>
           <dt>Serviço</dt>
@@ -38,7 +39,7 @@ export function SystemPage() {
           Tentar novamente
         </Button>
       )}
-      <p className="muted">Módulos operacionais ainda não implementados.</p>
+      <DriveIntegration />
     </section>
   );
 }
